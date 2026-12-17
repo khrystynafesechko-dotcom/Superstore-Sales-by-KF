@@ -15,7 +15,7 @@ The report provides a view of:
 
 ---
 
-# Business Questions
+## Business Questions
 
 The analysis was designed to answer the following questions:
 
@@ -28,22 +28,28 @@ The analysis was designed to answer the following questions:
 
 ---
 
-# Skills Demonstrated
+## Skills Demonstrated
 
-This project demonstrates practical experience with:
+**Data preparation**
+- Data cleaning and validation with Python (pandas)
+- Data quality troubleshooting (text-formatted numbers, mixed date formats)
+- Exploratory data analysis (EDA)
 
-- Data cleaning and data quality troubleshooting
-- Data modeling (star schema)
-- Business intelligence reporting
-- KPI development
-- DAX calculations
-- Data visualization and dashboard design
+**Data validation**
+- Cross-checking key KPIs between Python and Power BI
+
+**Data modeling**
+- Data transformation in Power Query (M)
+- Star schema design (fact and dimension tables, surrogate keys, Calendar table)
+
+**Analysis and reporting**
+- KPI development and DAX measures
+- Dashboard design and data visualization
 - Drill-through navigation
-- Exploratory data analysis
-- Business storytelling
+- Business storytelling and actionable recommendations
 
 ---
-# Dataset
+## Dataset
 
 **Dataset:** SuperStore Orders
 
@@ -61,23 +67,27 @@ Fields include:
 
 # Tools & Technologies
 
-- Power BI
-- Power Query (M)
-- Advanced DAX
-- SQL
+- **Python (pandas)** – data cleaning and validation
+- **Power BI (Power Query M, DAX)** – data modeling and dashboard
 
 ---
 
-# Data Preparation
+## Data Preparation
 
-Data cleaning and transformation were performed in Power Query.
+### 1. Data cleaning and validation (Python, pandas)
+- Loaded the raw CSV from Kaggle (51,290 rows, 2011–2014)
+- Checked data types, missing values and duplicates (none found)
+- Fixed Sales stored as text with a thousands separator ("1,648") and converted it to numeric
+- Converted Order Date and Ship Date to datetime (two date formats in the source)
+- Calculated baseline KPIs: Total Sales ($12.64M), Total Profit ($1.47M), Orders (25,035), Customers (795)
+- Reviewed sales and profit by year, category and country to spot anomalies
 
-- Reviewed the dataset for missing values (none found)
-- Converted incorrect data types and created numeric versions of Sales, Profit, Quantity, Discount and Shipping Cost
-- Converted date columns to the Date type
-- Validated key totals against the source file (sales, profit, orders, customers)
-- Built a staging query (load disabled) and generated dimension tables from it
-- Loaded the transformed tables into Power BI
+### 2. Transformation and data modeling (Power BI, Power Query M)
+- Built a staging query (load disabled) with correct data types for Sales, Profit, Quantity, Discount and Shipping Cost
+- Generated dimension tables from it (Customer, Product, Geography) with surrogate keys
+- Created a fact table with measures and keys, plus a Calendar table
+- Set up a star schema with one-to-many relationships
+- Validated totals in Power BI against the Python and SQL results
 
 **Data quality issue found and fixed:** Sales values of 1,000 or more were stored as text with a thousands separator (for example `1,648`). The Ukrainian locale read the comma as a decimal separator, so total sales showed **$7.84M instead of the correct $12.64M**, and margins by country were distorted. The fix removes the separator and converts the column with an English (US) locale.
 
