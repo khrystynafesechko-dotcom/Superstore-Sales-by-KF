@@ -65,7 +65,7 @@ Fields include:
 - Sales, Profit, Quantity, Discount, Shipping cost
 ---
 
-# Tools & Technologies
+## Tools & Technologies
 
 - **Python (pandas)** – data cleaning and validation
 - **Power BI (Power Query M, DAX)** – data modeling and dashboard
@@ -93,7 +93,7 @@ Fields include:
 
 ---
 
-# Data Model
+## Data Model
 
 The report uses a star schema optimized for reporting and analysis.
 
@@ -112,7 +112,7 @@ Relationships are one-to-many with single-direction filtering. Dimension keys ar
 
 ---
 
-# DAX Measures
+## DAX Measures
 
 Custom DAX measures were created for KPI tracking and business analysis.
 
@@ -155,9 +155,9 @@ Custom DAX measures were created for KPI tracking and business analysis.
 
 ---
 
-# Dashboard Pages
+## Dashboard Pages
 
-## 1. KPI&Trend
+### 1. KPI&Trend
 
 Provides a high-level view of company performance.
 
@@ -199,7 +199,7 @@ Filters:
 
 ---
 
-## 2. Country Performance Analysis
+### 2. Country Performance Analysis
 
 Analyzes performance across different countries.
 
@@ -234,7 +234,7 @@ Filters:
 
 ---
 
-## 3. Customer Analysis
+### 3. Customer Analysis
 
 Focuses on customer behavior and segment performance.
 
@@ -267,7 +267,7 @@ Filters:
 
 ---
 
-## 4. Product Profitability Analysis
+### 4. Product Profitability Analysis
 
 Analyzes product-level performance.
 
@@ -301,13 +301,13 @@ Filters:
 
 ---
 
-## Notes and Limitations
+### Notes and Limitations
 
 - Customers in this dataset buy in many countries (about 20 on average), so customer counts by country overlap and do not add up to the 795 total.
 - `order_id` is not unique per order in the source data, so Total Orders counts distinct order IDs.
 - Orders by month are aggregated across all years, so the monthly charts show seasonality rather than a year-over-year trend.
 
-# Business Recommendations
+## Business Recommendations
 
 - Prioritize Technology and Office Supplies, and fix Furniture profitability. Technology earns $0.66M profit on $4.74M sales and Office Supplies $0.52M on $3.79M (about 14% margin each), while Furniture earns only $0.29M on $4.11M (about 7%)
 - Cap discounts on low-profit products. Four of the five lowest-profit products carry average discounts of 40–53% (for example, Cubify CubeX 3D Printer Double Head Print: −$8.9K at 53.3%), versus 5–15% for the five most profitable products 
